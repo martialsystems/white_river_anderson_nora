@@ -84,6 +84,36 @@ def write_lag_curve(dest: Path, *, fit: dict[str, Any], title: str, subtitle: st
     return dest
 
 
+def write_rmse_bars(dest: Path, *, fit: dict[str, Any], title: str, subtitle: str) -> Path:
+    require_clean(title, source="fig_rmse_title")
+    require_clean(subtitle, source="fig_rmse_sub")
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    sk = fit["skill"]
+    labels = ["Anderson lag 1 d", "Nora yesterday", "NWM cited"]
+    vals = [
+        float(sk["anderson_lag"]["rmse_cfs"]),
+        float(sk["persistence"]["rmse_cfs"]),
+        float(sk["nwm_nora_cited"]["rmse_cfs"]),
+    ]
+    colors = ["#1b6ca8", "#64748b", "#334155"]
+    fig, ax = plt.subplots(figsize=(6.6, 4.0))
+    bars = ax.bar(labels, vals, color=colors)
+    ax.set_ylabel("Holdout RMSE (cfs)")
+    ax.set_title(title, fontsize=10)
+    for rect, v in zip(bars, vals):
+        ax.text(rect.get_x() + rect.get_width() / 2, rect.get_height(), f"{v:,.0f}", ha="center", va="bottom", fontsize=9)
+    fig.text(0.5, 0.03, subtitle, ha="center", fontsize=8)
+    fig.subplots_adjust(bottom=0.18, top=0.88, left=0.16, right=0.98)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(dest, dpi=130)
+    plt.close(fig)
+    return dest
+
+
 def write_two(log_dir: Path, *, fit: dict[str, Any]) -> list[Path]:
     paths = [
         write_hydrograph(

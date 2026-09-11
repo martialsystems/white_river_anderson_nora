@@ -10,9 +10,9 @@ Science lock: `58859be`.
 
 Indianapolis 03353000 is downstream of Nora: diagnostic only, not a predictor. This tree does not read `p_sfha` and does not paint HAND. NWM-error stays "NWM vs lag-1 00060 at each gage." Do not restamp it.
 
-![Figure 1. Holdout hydrograph](logs/nora_live/hydrograph.png)
+![Figure 1. Holdout RMSE](logs/nora_live/rmse_bars.png)
 
-Figure 1. Nora 00060, Nora 00060 lag 1 d, Anderson 00060 lag 1 d scaled on train. cfs. 971 beats 1,243.
+Figure 1. Nora holdout RMSE. Anderson lag 1 d 971 beats Nora yesterday 1,243 and cited NWM 1,316.
 
 ![Figure 2. Lag correlation](logs/nora_live/lag_corr.png)
 
