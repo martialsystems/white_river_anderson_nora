@@ -1,6 +1,6 @@
 # Agent notes: white_river_anderson_nora
 
-Public GitHub. MIT. Question: Does lagged USGS daily mean 00060 at Anderson beat lag-1 USGS daily mean 00060 at Nora?
+Public GitHub. MITNC-1.0. Question: Does lagged USGS daily mean 00060 at Anderson beat lag-1 USGS daily mean 00060 at Nora?
 
 Science lock: `58859be`. Yes: 971 vs 1,243 vs 1,316. Cheaper gage beat both. Do not restamp NWM-error (`fa2e315` / `fbbe1fd`). That tree is NWM vs lag-1 00060. This tree is a cheaper gage beat both.
 
